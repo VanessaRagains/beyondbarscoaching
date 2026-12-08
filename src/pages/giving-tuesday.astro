@@ -61,37 +61,6 @@ const CAMPAIGN_URL   = 'https://givebutter.com/c/6k46yrs';
     </div>
   </section>
 
-  <!-- GiveButter embed -->
-  <section class="section" id="donate">
-    <div class="container">
-      <h2 class="section-heading text-center">Choose Your Impact</h2>
-      <div class="divider"></div>
-
-      <div class="gb-wrap">
-        <iframe
-          src={CAMPAIGN_URL}
-          class="gb-frame"
-          title="Giving Tuesday: Choose Your Impact 2026 — Beyond BARS Coaching fundraiser on GiveButter"
-          loading="lazy"
-          allow="payment"
-        ></iframe>
-
-        <!-- Fallback shown if iframe is blocked -->
-        <noscript>
-          <div class="gb-fallback">
-            <p>Your browser blocked the embedded donation form.</p>
-            <a href={CAMPAIGN_URL} target="_blank" rel="noopener" class="btn btn-primary">Donate on GiveButter →</a>
-          </div>
-        </noscript>
-      </div>
-
-      <p class="gb-note">
-        Prefer to open the full page?
-        <a href={CAMPAIGN_URL} target="_blank" rel="noopener">Donate directly on GiveButter →</a>
-      </p>
-    </div>
-  </section>
-
   <!-- Share -->
   <section class="section-sm bg-soft text-center">
     <div class="container">
@@ -104,10 +73,7 @@ const CAMPAIGN_URL   = 'https://givebutter.com/c/6k46yrs';
         <a
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(CAMPAIGN_URL)}`}
           target="_blank" rel="noopener" class="btn btn-secondary">Share on Facebook</a>
-        <a
-          href={`https://twitter.com/intent/tweet?text=${encodeURIComponent('Help Beyond BARS Coaching raise $6K for 6 years of impact — supporting system-impacted women rebuilding their lives. Donate on #GivingTuesday 🎁')}&url=${encodeURIComponent(CAMPAIGN_URL)}`}
-          target="_blank" rel="noopener" class="btn btn-secondary">Share on X</a>
-        <a
+        <
           href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(CAMPAIGN_URL)}`}
           target="_blank" rel="noopener" class="btn btn-secondary">Share on LinkedIn</a>
         <a href={CAMPAIGN_URL} target="_blank" rel="noopener" class="btn btn-primary">Donate Now →</a>

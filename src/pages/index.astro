@@ -30,28 +30,6 @@ const base = import.meta.env.BASE_URL;
           <a href={`${base}choose-your-impact`} class="btn btn-secondary">💛 Choose Your Impact</a>
         </div>
 
-        <!-- YouTube live embed — shows automatically when Coach Veeeee goes live -->
-        <div id="yt-live-wrap" class="yt-live-wrap">
-          <p class="yt-live-schedule">🎁 Coach V is going LIVE on YouTube for <strong>Giving Tuesday, December 1st</strong> at <strong>9:15am · 11am · 2pm · 6:15pm</strong></p>
-          <p class="yt-live-label">🔴 <strong>LIVE</strong> — Coach V is on YouTube right now!</p>
-          <div class="yt-live-frame">
-            <iframe
-              src="https://www.youtube.com/embed/live_stream?channel=UCDhf4KO5MYC-pJ7RSE7l1fA&autoplay=0"
-              title="Beyond BARS Coaching Live Stream"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-          <div class="yt-live-actions">
-            <a href="https://givebutter.com/c/6k46yrs" target="_blank" rel="noopener" class="btn yt-donate-btn">
-              💛 Donate Now — Giving Tuesday
-            </a>
-            <a href="https://www.youtube.com/@vanessaragains" target="_blank" rel="noopener" class="yt-live-link">
-              Watch on YouTube →
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -61,13 +39,13 @@ const base = import.meta.env.BASE_URL;
     <div class="container">
       <div class="gt-card">
         <div class="gt-card-text">
-          <p class="gt-eyebrow">🎁 Giving Tuesday · December 1, 2026</p>
+          <p class="gt-eyebrow">🎁 $6K for 6 Years — December 2026</p>
           <h2>$6K for 6 Years of Impact</h2>
-          <p>Six years of walking alongside women rebuilding their lives beyond bars. Help us celebrate — and fund the next chapter.</p>
+          <p>Six years of walking alongside women rebuilding their lives beyond bars. The campaign is still open all month — every gift counts. Join Coach V for <strong>Rebel Flow &amp; Reflect</strong> classes on YouTube, and check the <a href="/sober-rebel-club">Sober Rebel Club</a> tab for our December calendar.</p>
         </div>
         <div class="gt-card-cta">
-          <a href="/giving-tuesday" class="btn btn-primary">See the Campaign →</a>
-          <a href="https://givebutter.com/c/6k46yrs" target="_blank" rel="noopener" class="btn btn-secondary">Donate on GiveButter</a>
+          <a href="https://givebutter.com/c/6k46yrs" target="_blank" rel="noopener" class="btn btn-primary">💛 Donate Now</a>
+          <a href="https://www.youtube.com/@vanessaragains" target="_blank" rel="noopener" class="btn btn-secondary">Watch on YouTube →</a>
         </div>
       </div>
     </div>
@@ -289,26 +267,6 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
-<script>
-  (function () {
-    // Dec 1 2026 live windows (PT — adjust if needed)
-    const sessions = [
-      { start: '2026-12-01T09:15:00', end: '2026-12-01T09:45:00' },
-      { start: '2026-12-01T11:00:00', end: '2026-12-01T11:30:00' },
-      { start: '2026-12-01T14:00:00', end: '2026-12-01T14:30:00' },
-      { start: '2026-12-01T18:15:00', end: '2026-12-01T18:45:00' },
-    ];
-    const wrap = document.getElementById('yt-live-wrap');
-    if (!wrap) return;
-    function check() {
-      const now = new Date();
-      const live = sessions.some(s => now >= new Date(s.start) && now <= new Date(s.end));
-      wrap.classList.toggle('is-live', live);
-    }
-    check();
-    setInterval(check, 30000);
-  })();
-</script>
 
 </BaseLayout>
 
@@ -330,74 +288,6 @@ const base = import.meta.env.BASE_URL;
 .hero-links a { margin-bottom: var(--space-1); }
 
 /* Mission */
-/* YouTube live embed */
-.yt-live-wrap {
-  margin-top: var(--space-8);
-  max-width: 680px;
-  margin-inline: auto;
-  text-align: center;
-}
-.yt-live-schedule {
-  font-size: var(--text-sm);
-  color: var(--color-text-light);
-  margin-bottom: var(--space-2);
-}
-.yt-live-label {
-  font-size: var(--text-sm);
-  color: #c00;
-  font-weight: 700;
-  margin-bottom: var(--space-3);
-  letter-spacing: 0.02em;
-  display: none;
-}
-.is-live .yt-live-label { display: block; }
-.is-live .yt-live-schedule { display: none; }
-.yt-live-frame {
-  position: relative;
-  padding-bottom: 56.25%; /* 16:9 */
-  height: 0;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  background: #000;
-}
-.yt-live-frame iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-.yt-live-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-}
-.yt-donate-btn {
-  background: var(--color-gold);
-  color: var(--color-green-dark);
-  font-size: var(--text-lg);
-  font-weight: 700;
-  padding: var(--space-4) var(--space-10);
-  border-radius: var(--radius-full);
-  box-shadow: 0 4px 18px rgba(231,173,0,0.35);
-  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
-  letter-spacing: 0.01em;
-}
-.yt-donate-btn:hover {
-  background: var(--color-gold-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(231,173,0,0.45);
-  color: var(--color-green-dark);
-}
-.yt-live-link {
-  font-size: var(--text-sm);
-  color: var(--color-teal);
-  text-decoration: underline;
-}
-
 /* Giving Tuesday spotlight */
 .gt-spotlight { background: linear-gradient(135deg, #e8f0e8 0%, #fff8e1 100%); }
 .gt-card {
