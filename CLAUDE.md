@@ -62,4 +62,4 @@ These are TODOs that require input from Vanessa before the site is fully launch-
 - 501(c)(3) EIN: #33-1514564
 - Contact: Text (650) 307-6592 | Vanessa.Ragains@gmail.com
 - Social: Instagram @beyondbarscoaching | LinkedIn /in/vanessaragains/ | YouTube @vanessaragains
-- Board: Vanessa Ragains (President), Jessie Keck (Treasurer), Hailey Brock
+- Board: Vanessa Ragains (President), Jessie Keck (Treasurer), Seerat Uppal (Board Director, Finance & Strategy)
