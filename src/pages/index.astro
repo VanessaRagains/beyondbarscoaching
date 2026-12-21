@@ -230,14 +230,13 @@ const base = import.meta.env.BASE_URL;
             <div class="resource-icon">🍂</div>
             <p>Seasonal Recovery Toolkit</p>
           </a>
-          <a href={`${base}downloads/halt-check-the-need-under-the-urge.pdf`} class="resource-card" target="_blank" rel="noopener">
-            <div class="resource-icon">✋</div>
-            <p>HA(L)T: Check the Need Under the Urge</p>
-          </a>
-          <a href={`${base}downloads/halt-revisa-la-necesidad-detras-del-impulso.pdf`} class="resource-card" target="_blank" rel="noopener">
-            <div class="resource-icon">✋</div>
-            <p>HA(L)T: Revisa la necesidad detrás del impulso (Español)</p>
-          </a>
+          <div class="resource-item">
+            <a href={`${base}downloads/halt-check-the-need-under-the-urge.pdf`} class="resource-card" target="_blank" rel="noopener">
+              <div class="resource-icon">✋</div>
+              <p>HA(L)T: Check the Need Under the Urge</p>
+            </a>
+            <a href={`${base}downloads/halt-revisa-la-necesidad-detras-del-impulso.pdf`} class="resource-es" target="_blank" rel="noopener" lang="es">🇪🇸 Versión en español aquí →</a>
+          </div>
         </div>
         <div class="pillar pillar-self-care">
           <h3>Self-Care</h3>
@@ -438,6 +437,8 @@ const base = import.meta.env.BASE_URL;
 }
 .resource-card:hover { border-color: var(--color-brand); box-shadow: var(--shadow-md); transform: translateY(-2px); color: var(--color-brand-dark); }
 .resource-icon { font-size: 1.75rem; }
+.resource-item { display: flex; flex-direction: column; gap: var(--space-1); }
+.resource-es { font-size: var(--text-sm); color: var(--color-teal); text-decoration: underline; text-align: center; }
 .safety-row { margin-top: var(--space-5); }
 .pillar-question { font-size: var(--text-lg); font-weight: 700; margin-top: var(--space-6); }
 .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); margin-top: var(--space-6); align-items: start; }
