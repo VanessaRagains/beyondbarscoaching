@@ -51,6 +51,25 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
+  <!-- ── Workbook feature ─────────────────────────────────────────── -->
+  <section class="section-sm">
+    <div class="container wb-feature">
+      <a href={`${base}workbook`} class="wb-cover">
+        <img src={`${base}img/workbook-cover.png`} alt="Your First 90 Days Beyond BARS workbook cover" loading="lazy" />
+      </a>
+      <div class="wb-text">
+        <p class="gt-eyebrow">📖 The Workbook</p>
+        <h2>Your First 90 Days Beyond BARS</h2>
+        <p>A 90-day coaching workbook and planner for system-impacted women leaving incarceration, rehab, or group homes, and choosing sobriety and stability.</p>
+        <p><strong>$22.99</strong> · Every purchase funds a workbook for someone who can't afford one.</p>
+        <div class="wb-cta">
+          <a href="https://svc.lulu.com/?items=ad105fce-dd5a-4813-9ba6-ea160f9cfa72" target="_blank" rel="noopener" class="btn btn-primary">Get the Workbook</a>
+          <a href={`${base}workbook`} class="btn btn-secondary">See What's Inside</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Mission ───────────────────────────────────────────────────── -->
   <section class="section bg-soft">
     <div class="container text-center">
@@ -288,6 +307,18 @@ const base = import.meta.env.BASE_URL;
 .hero-links a { margin-bottom: var(--space-1); }
 
 /* Mission */
+/* Workbook feature */
+.wb-feature { display: flex; align-items: center; justify-content: center; gap: var(--space-10); }
+.wb-cover { flex: 0 0 220px; }
+.wb-cover img { width: 100%; height: auto; box-shadow: var(--shadow-lg); border-radius: var(--radius-md); }
+.wb-text { max-width: 520px; }
+.wb-text h2 { font-size: var(--text-2xl); margin-bottom: var(--space-3); }
+.wb-cta { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
+@media (max-width: 640px) {
+  .wb-feature { flex-direction: column; text-align: center; }
+  .wb-cta { justify-content: center; }
+}
+
 /* Giving Tuesday spotlight */
 .gt-spotlight { background: linear-gradient(135deg, #e8f0e8 0%, #fff8e1 100%); }
 .gt-card {

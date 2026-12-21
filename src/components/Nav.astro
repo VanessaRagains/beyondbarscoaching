@@ -29,10 +29,13 @@ const isActive = (path: string) => {
         <ul class="nav-dropdown-menu" role="list">
           <li><a href={base + 'program-details'}>Program Details</a></li>
           <li><a href={base + 'cohorts'}>📅 2027 Cohorts</a></li>
-          <li><a href={base + 'workbook'}>📖 Buy the Workbook</a></li>
           <li><a href={base + '#resources'}>Free Resources</a></li>
           <li><a href={base + 'book-a-call'}>Book A Call</a></li>
         </ul>
+      </li>
+
+      <li>
+        <a href={base + 'workbook'} class:list={['nav-link', { active: isActive('/workbook') }]}>Workbook</a>
       </li>
 
       <li>
@@ -172,7 +175,7 @@ const isActive = (path: string) => {
   transition: all var(--transition);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .nav-toggle { display: flex; }
   .nav-menu {
     display: none;
