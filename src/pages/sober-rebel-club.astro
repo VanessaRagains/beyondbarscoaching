@@ -27,8 +27,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- ── Welcome Video ─────────────────────────────────────────────── -->
+  <!-- ── What is the SRC ───────────────────────────────────────────── -->
   <section class="section">
+    <div class="container text-center">
+      <h2 class="section-heading">🌿 What Is the Sober Rebel Club?</h2>
+      <div class="divider"></div>
+      <div class="src-pillars grid-3" style="margin-top: 2.5rem;">
+        <a href="/podcast" class="card card-body src-pillar src-link">
+          <div class="pillar-icon">🎙️</div>
+          <h3>Podcast</h3>
+          <p>Stay connected through the Sober Rebel Podcast and a growing community of women who get it.</p>
+        </a>
+        <a href="#upcoming-events" class="card card-body src-pillar src-link">
+          <div class="pillar-icon">📅</div>
+          <h3>Events & Gatherings</h3>
+          <p>In-person Bay Area meetups and online gatherings — with SAFE transportation provided to and from activities.</p>
+        </a>
+        <div class="card card-body src-pillar">
+          <div class="pillar-icon">✈️</div>
+          <h3>Retreat in Puerto Vallarta</h3>
+          <p>Coming soon — 4-night retreat in Puerto Vallarta. A sober celebration of how far you've come.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Welcome Video ─────────────────────────────────────────────── -->
+  <section class="section bg-soft">
     <div class="container text-center">
       <h2 class="section-heading">👋 Welcome to the Club</h2>
       <p class="section-sub">A personal message from Coach Veeeee</p>
@@ -40,31 +65,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           title="Sober Rebel Club for Women Welcome Video"
           loading="lazy"
         ></iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── What is the SRC ───────────────────────────────────────────── -->
-  <section class="section bg-soft">
-    <div class="container text-center">
-      <h2 class="section-heading">🌿 What Is the Sober Rebel Club?</h2>
-      <div class="divider"></div>
-      <div class="src-pillars grid-3" style="margin-top: 2.5rem;">
-        <div class="card card-body src-pillar">
-          <div class="pillar-icon">🎙️</div>
-          <h3>Podcast & Community</h3>
-          <p>Stay connected through the Sober Rebel Podcast and a growing community of women who get it.</p>
-        </div>
-        <div class="card card-body src-pillar">
-          <div class="pillar-icon">📅</div>
-          <h3>Events & Gatherings</h3>
-          <p>In-person Bay Area meetups and online gatherings — with SAFE transportation provided to and from activities.</p>
-        </div>
-        <div class="card card-body src-pillar">
-          <div class="pillar-icon">✈️</div>
-          <h3>Retreat in Puerto Vallarta</h3>
-          <p>Coming soon — 4-night retreat in Puerto Vallarta. A sober celebration of how far you've come.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -95,7 +95,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <!-- ── Calendar ──────────────────────────────────────────────────── -->
-  <section class="section bg-soft">
+  <section class="section bg-soft" id="upcoming-events">
     <div class="container text-center">
       <h2 class="section-heading">📅 Upcoming Events</h2>
       <p class="section-sub">Check back often — new events are added regularly.</p>
@@ -188,6 +188,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 /* Pillars */
 .src-pillar { text-align: center; }
+a.src-link { display: block; color: inherit; text-decoration: none; transition: transform var(--transition), box-shadow var(--transition); }
+a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+#upcoming-events { scroll-margin-top: 80px; }
 .pillar-icon { font-size: 2.5rem; margin-bottom: var(--space-3); }
 .src-pillar h3 { margin-bottom: var(--space-2); color: var(--color-teal); }
 .src-pillar p { color: var(--color-text-light); font-size: var(--text-sm); }
