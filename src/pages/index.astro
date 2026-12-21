@@ -207,6 +207,7 @@ const base = import.meta.env.BASE_URL;
       <h2 class="section-heading">🚀 Free Resources</h2>
       <p class="section-sub">Download these tools to start your journey today.</p>
       <div class="safety-row">
+        <a href={`${base}downloads/holiday-dopamine-menu.pdf`} class="btn btn-secondary" target="_blank" rel="noopener">🎄 Holiday Cheat Sheet</a>
         <a href={`${base}downloads/support-coaching-safety.pdf`} class="btn btn-primary" target="_blank" rel="noopener">🛟 Support, Coaching &amp; Safety</a>
       </div>
       <p class="pillar-question">What do you need support with right now?</p>
@@ -214,10 +215,6 @@ const base = import.meta.env.BASE_URL;
         <div class="pillar pillar-nourishment">
           <h3>Nourishment</h3>
           <p class="pillar-sub">High-energy foods, hydration,<br />restful slumber, and herbal allies</p>
-          <a href={`${base}downloads/holiday-dopamine-menu.pdf`} class="resource-card" target="_blank" rel="noopener">
-            <div class="resource-icon">🎄</div>
-            <p>Holiday Dopamine Menu &amp; F.A.S.T. Method Holiday Edition</p>
-          </a>
           <a href={`${base}downloads/dopamine-menu.pdf`} class="resource-card" target="_blank" rel="noopener">
             <div class="resource-icon">⚗️</div>
             <p>Sober Rebel Dopamine Menu</p>
@@ -443,7 +440,7 @@ const base = import.meta.env.BASE_URL;
 .resource-icon { font-size: 1.75rem; }
 .resource-item { display: flex; flex-direction: column; gap: var(--space-1); }
 .resource-es { font-size: var(--text-sm); color: var(--color-teal); text-decoration: underline; text-align: center; }
-.safety-row { margin-top: var(--space-5); }
+.safety-row { margin-top: var(--space-5); display: flex; justify-content: center; gap: var(--space-3); flex-wrap: wrap; }
 .pillar-question { font-size: var(--text-lg); font-weight: 700; margin-top: var(--space-6); }
 .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); margin-top: var(--space-6); align-items: start; }
 .pillar { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border-radius: var(--radius-xl); background: var(--color-bg-soft); border-top: 6px solid; }
