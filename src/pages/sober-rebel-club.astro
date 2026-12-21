@@ -27,6 +27,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
+
+  <!-- ── Meetings row ─────────────────────────────────────────────── -->
+  <section class="section-sm bg-section meetings-section" id="meetings">
+    <div class="container">
+      <div class="meetings-head">
+        <h2>Meetings</h2>
+        <a href="#upcoming-events" class="meetings-all">See All</a>
+      </div>
+      <p class="meetings-note">Come as you are. Cameras and voices are always optional.</p>
+      <div class="meetings-row" id="meetings-row" aria-live="polite">
+        <p class="meetings-empty">Loading meetings…</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ── What is the SRC ───────────────────────────────────────────── -->
   <section class="section">
     <div class="container text-center">
@@ -283,4 +298,114 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
   }
 
   fetchNextEvent();
+
+  // ── Meetings row (titles, days and times only: never locations or links) ──
+  const JOIN_URL = '/join-the-club';
+  const TYPES: Record<string, { icon: string; bg: string; leaves: string[] }> = {
+    checkin: { icon: '💬', bg: '#dff0f1', leaves: ['#006974', '#688662', '#ae97c6', '#E7AD00', '#6A3B7D'] },
+    journal: { icon: '📓', bg: '#efe6f5', leaves: ['#6A3B7D', '#ae97c6', '#E7AD00', '#006974', '#688662'] },
+    meal:    { icon: '🍽️', bg: '#fbf1cf', leaves: ['#E7AD00', '#688662', '#006974', '#ae97c6', '#6A3B7D'] },
+    flow:    { icon: '🧘', bg: '#e6eee4', leaves: ['#688662', '#006974', '#E7AD00', '#ae97c6', '#063831'] },
+    club:    { icon: '🌿', bg: '#dfe9e6', leaves: ['#063831', '#688662', '#ae97c6', '#E7AD00', '#006974'] },
+  };
+
+  function esc(t: string) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function meetingType(title: string) {
+    const t = title.toLowerCase();
+    if (/check[\s-]?in/.test(t)) return 'checkin';
+    if (/journal/.test(t)) return 'journal';
+    if (/meal|brunch|lunch|dinner|coffee|eat\b/.test(t)) return 'meal';
+    if (/flow|yoga|reflect/.test(t)) return 'flow';
+    return 'club';
+  }
+
+  function leafArt(type: string) {
+    const c = TYPES[type];
+    const leaf = 'M0 0 C-15 -26 -13 -60 0 -88 C13 -60 15 -26 0 0Z';
+    const back = [-58, -29, 0, 29, 58].map((a, i) => `<path d="${leaf}" transform="translate(160 176) rotate(${a}) scale(1.3)" fill="${c.leaves[i % 5]}" opacity=".92"/>`).join('');
+    const front = [-44, -15, 15, 44].map((a, i) => `<path d="${leaf}" transform="translate(160 180) rotate(${a}) scale(.9)" fill="${c.leaves[(i + 2) % 5]}" opacity=".95"/>`).join('');
+    return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="150" fill="${c.bg}"/><circle cx="42" cy="40" r="25" fill="#fff" opacity=".75"/><text x="42" y="50" text-anchor="middle" font-size="27">${c.icon}</text>${back}${front}</svg>`;
+  }
+
+  function stamp(d: Date) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); }
+
+  function renderMeetings(items: any[]) {
+    const row = document.getElementById('meetings-row');
+    if (!row) return;
+    const now = Date.now();
+    const cards = items.map((ev) => {
+      const raw = (ev.summary || '').trim();
+      const inPerson = /^in[\s-]?person\s*:/i.test(raw);
+      const title = raw.replace(/^(virtual|in[\s-]?person)\s*:\s*/i, '');
+      const type = meetingType(title);
+      const startStr = ev.start.dateTime || ev.start.date;
+      const endStr = ev.end.dateTime || ev.end.date;
+      const start = new Date(startStr);
+      const end = new Date(endStr);
+      const allDay = !ev.start.dateTime;
+      const live = !allDay && now >= start.getTime() && now <= end.getTime();
+      const mins = Math.round((end.getTime() - start.getTime()) / 60000);
+      const when = allDay
+        ? start.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' })
+        : start.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }) + (mins > 0 && mins < 600 ? ` • ${mins} min` : '');
+      const tag = inPerson || type === 'meal' ? 'In person' : 'Virtual';
+      const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Sober Rebel Club: ' + title)}&dates=${stamp(start)}/${stamp(end)}&details=${encodeURIComponent('Get the details and guidelines at https://beyondbarscoaching.org/join-the-club')}`;
+      const button = live
+        ? `<a class="btn mbtn live" href="${JOIN_URL}">Join Now</a>`
+        : `<a class="btn mbtn soon" href="${gcal}" target="_blank" rel="noopener">Add to Calendar</a>`;
+      return `<article class="mcard"><div class="mart">${leafArt(type)}${live ? '<span class="mlive">Live Now</span>' : ''}<span class="mtag">${tag}</span></div><div class="mbody"><p class="mhost">🌿 Coach V</p><h3>${esc(title)}</h3><p class="mtime">${esc(when)}</p><a class="mlearn" href="${JOIN_URL}">Learn more ›</a>${button}</div></article>`;
+    });
+    row.innerHTML = cards.join('');
+  }
+
+  let meetingItems: any[] = [];
+
+  async function fetchMeetings() {
+    const row = document.getElementById('meetings-row');
+    if (!row) return;
+    try {
+      const now = new Date().toISOString();
+      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=12&orderBy=startTime&singleEvents=true`;
+      const res = await fetch(url);
+      const data = await res.json();
+      meetingItems = (data.items || []).filter((e: any) => e.summary && !/^busy$/i.test(e.summary.trim()));
+      if (meetingItems.length === 0) {
+        row.innerHTML = '<p class="meetings-empty">New meetings are being added. See the full calendar below.</p>';
+        return;
+      }
+      renderMeetings(meetingItems);
+    } catch (e) {
+      row.innerHTML = '<p class="meetings-empty">See the calendar below for upcoming meetings.</p>';
+    }
+  }
+
+  fetchMeetings();
+  setInterval(() => { if (meetingItems.length) renderMeetings(meetingItems); }, 30000);
 </script>
+
+<style is:global>
+/* Meetings row */
+.meetings-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.meetings-head h2 { font-size: var(--text-2xl); }
+.meetings-all { font-weight: 700; font-size: var(--text-sm); color: var(--color-teal); background: #fff; border-radius: var(--radius-full); padding: 0.4rem 1rem; }
+.meetings-note { color: var(--color-text-light); margin: var(--space-2) 0 var(--space-5); }
+.meetings-row { display: flex; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-1) var(--space-1) var(--space-4); -webkit-overflow-scrolling: touch; }
+.meetings-empty { color: var(--color-text-light); padding: var(--space-4) 0; }
+.mcard { flex: 0 0 290px; scroll-snap-align: start; background: #fff; border-radius: 20px; box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; }
+.mart { position: relative; height: 150px; }
+.mart svg { width: 100%; height: 100%; display: block; }
+.mlive { position: absolute; left: 12px; bottom: 12px; background: #d62839; color: #fff; font-weight: 700; font-size: var(--text-sm); border-radius: var(--radius-full); padding: 0.2rem 0.8rem; }
+.mtag { position: absolute; right: 12px; top: 12px; background: rgba(255,255,255,0.92); color: var(--color-green-dark); font-weight: 700; font-size: var(--text-xs); border-radius: var(--radius-full); padding: 0.2rem 0.7rem; }
+.mbody { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); flex: 1; }
+.mhost { font-size: var(--text-sm); color: var(--color-text-light); margin: 0; }
+.mbody h3 { font-size: var(--text-lg); margin: 0; }
+.mtime { color: var(--color-text-light); font-size: var(--text-sm); margin: 0; }
+.mlearn { font-size: var(--text-sm); color: var(--color-text); margin-bottom: var(--space-3); }
+.mbtn { margin-top: auto; width: 100%; text-align: center; }
+.mbtn.live { background: var(--color-green-dark); color: #fff; }
+.mbtn.soon { background: var(--color-bg-section); color: var(--color-green-dark); }
+@media (max-width: 480px) { .mcard { flex-basis: 82%; } }
+</style>

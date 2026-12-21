@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Paste the Google Form link for club sign-ups here once it exists.
+const JOIN_FORM_URL = '';
+---
+
+<BaseLayout
+  title="Join the Sober Rebel Club | Beyond BARS Coaching"
+  description="How to join Sober Rebel Club meetings: sign up once, get your welcome message, and join our safe, alcohol-free community of women."
+>
+  <section class="section-sm bg-soft text-center">
+    <div class="container">
+      <h1>Join the Sober Rebel Club</h1>
+      <p class="page-sub">
+        A safe, alcohol-free community for women in recovery. Sign up once, and you are welcome at every meeting.
+      </p>
+      <div class="divider"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container join-grid">
+      <div class="card card-body">
+        <h2>How it works</h2>
+        <ol class="join-steps">
+          <li><strong>Sign up once</strong> and agree to the community guidelines.</li>
+          <li><strong>Get your welcome message</strong> with the link for our virtual meetings.</li>
+          <li><strong>Join any meeting.</strong> You'll wait in a virtual waiting room until Coach V lets you in. That is how we keep the space safe.</li>
+          <li><strong>In-person meals:</strong> the location is shared with registered members a day or two before, never posted publicly.</li>
+        </ol>
+        <div class="join-cta">
+          {JOIN_FORM_URL
+            ? <a href={JOIN_FORM_URL} target="_blank" rel="noopener" class="btn btn-primary">Sign Up</a>
+            : <>
+                <p>Online sign-up is opening soon. For now, text or email Coach V and she will send your welcome message.</p>
+                <a href="sms:+16503076592" class="btn btn-primary">Text (650) 307-6592</a>
+                <a href="mailto:Vanessa.Ragains@gmail.com?subject=Sober%20Rebel%20Club%20sign-up" class="btn btn-secondary">Email Coach V</a>
+              </>}
+        </div>
+      </div>
+
+      <div class="card card-body">
+        <h2>Community guidelines</h2>
+        <ul class="join-guides">
+          <li><strong>Come alcohol-free.</strong> Everyone here is protecting their recovery.</li>
+          <li><strong>Come as you are.</strong> Cameras and voices are always optional.</li>
+          <li><strong>What's shared here stays here.</strong> No screenshots or recordings.</li>
+          <li><strong>Kindness first.</strong> No judgment, no shame, and no advice unless someone asks.</li>
+          <li><strong>Respect the room.</strong> No selling or recruiting.</li>
+          <li><strong>Peer support, not medical care.</strong> In crisis, call or text 988. In an emergency, call 911.</li>
+          <li><strong>Keeping everyone safe.</strong> Hosts may remove anyone who makes the space unsafe.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm bg-soft text-center">
+    <div class="container">
+      <a href="/sober-rebel-club#upcoming-events" class="btn btn-secondary">See upcoming meetings</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); max-width: 1000px; margin-inline: auto; }
+.join-grid h2 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
+.join-steps, .join-guides { padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-3); }
+.join-cta { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.join-cta p { flex-basis: 100%; color: var(--color-text-light); font-size: var(--text-sm); }
+@media (max-width: 768px) { .join-grid { grid-template-columns: 1fr; } }
+</style>
