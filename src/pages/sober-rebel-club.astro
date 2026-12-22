@@ -33,7 +33,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <div class="meetings-head">
         <h2>Meetings</h2>
-        <a href="#upcoming-events" class="meetings-all">See All</a>
+        <a href="/calendar" class="meetings-all">See All</a>
       </div>
       <p class="meetings-note">Come as you are. Cameras and voices are always optional.</p>
       <div class="meetings-row" id="meetings-row" aria-live="polite">
@@ -53,7 +53,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <h3>Podcast</h3>
           <p>Stay connected through the Sober Rebel Podcast and a growing community of women who get it.</p>
         </a>
-        <a href="#upcoming-events" class="card card-body src-pillar src-link">
+        <a href="/calendar" class="card card-body src-pillar src-link">
           <div class="pillar-icon">📅</div>
           <h3>Events & Gatherings</h3>
           <p>In-person Bay Area meetups and online gatherings — with SAFE transportation provided to and from activities.</p>
@@ -106,15 +106,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <p>New challenges drop regularly. Stay tuned — and bring your rebel energy.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ── Calendar ──────────────────────────────────────────────────── -->
-  <section class="section bg-soft" id="upcoming-events">
-    <div class="container text-center">
-      <h2 class="section-heading">📅 Upcoming Events</h2>
-      <p class="section-sub">Times are Pacific. In-person locations are shared with registered members only.</p>
-      <div class="agenda" id="agenda"><p class="meetings-empty">Loading events…</p></div>
     </div>
   </section>
 
@@ -194,7 +185,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .src-pillar { text-align: center; }
 a.src-link { display: block; color: inherit; text-decoration: none; transition: transform var(--transition), box-shadow var(--transition); }
 a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-#upcoming-events { scroll-margin-top: 80px; }
 .pillar-icon { font-size: 2.5rem; margin-bottom: var(--space-3); }
 .src-pillar h3 { margin-bottom: var(--space-2); color: var(--color-teal); }
 .src-pillar p { color: var(--color-text-light); font-size: var(--text-sm); }
@@ -259,7 +249,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
       startCountdown(el);
     } catch (e) {
       const el = document.getElementById('countdown');
-      if (el) el.textContent = 'See the calendar below for next event ↓';
+      if (el) el.textContent = 'See the calendar page for the next event';
     }
   }
 
@@ -353,22 +343,6 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
     row.innerHTML = cards.join('');
   }
 
-  function renderAgenda(items: any[]) {
-    const box = document.getElementById('agenda');
-    if (!box) return;
-    let day = '';
-    const html = items.map((ev) => {
-      const title = (ev.summary || '').trim().replace(/^(virtual|in[\s-]?person)\s*:\s*/i, '');
-      const d = new Date(ev.start.dateTime || ev.start.date);
-      const dl = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Los_Angeles' });
-      const t = ev.start.dateTime ? d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }) : 'All day';
-      const head = dl !== day ? `<h3 class="agenda-day">${esc(dl)}</h3>` : '';
-      day = dl;
-      return `${head}<div class="agenda-item"><span class="agenda-time">${esc(t)}</span><span>${esc(title)}</span></div>`;
-    }).join('');
-    box.innerHTML = html || '<p class="meetings-empty">New events are being added soon.</p>';
-  }
-
   let meetingItems: any[] = [];
 
   async function fetchMeetings() {
@@ -381,14 +355,13 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
       const data = await res.json();
       meetingItems = (data.items || []).filter(isClubEvent);
       if (meetingItems.length === 0) {
-        row.innerHTML = '<p class="meetings-empty">New meetings are being added. See the full calendar below.</p>';
+        row.innerHTML = '<p class="meetings-empty">New meetings are being added. See the full calendar page.</p>';
         return;
       }
-      renderAgenda(meetingItems);
       meetingItems = meetingItems.slice(0, 12);
       renderMeetings(meetingItems);
     } catch (e) {
-      row.innerHTML = '<p class="meetings-empty">See the calendar below for upcoming meetings.</p>';
+      row.innerHTML = '<p class="meetings-empty">See the calendar page for upcoming meetings.</p>';
     }
   }
 
@@ -418,9 +391,4 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .mbtn.live { background: var(--color-green-dark); color: #fff; }
 .mbtn.soon { background: var(--color-bg-section); color: var(--color-green-dark); }
 @media (max-width: 480px) { .mcard { flex-basis: 82%; } }
-.agenda { max-width: 640px; margin: var(--space-6) auto 0; text-align: left; background: #fff; border-radius: 20px; box-shadow: var(--shadow-md); padding: var(--space-5); }
-.agenda-day { font-size: var(--text-base); color: var(--color-teal); margin: var(--space-4) 0 var(--space-2); }
-.agenda-day:first-child { margin-top: 0; }
-.agenda-item { display: flex; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-bg-section); }
-.agenda-time { flex: 0 0 5.5rem; font-weight: 700; color: var(--color-green-dark); }
 </style>
