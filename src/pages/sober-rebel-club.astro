@@ -310,6 +310,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
   function meetingType(title: string) {
     const t = title.toLowerCase();
+    if (/cohort|bbc/.test(t)) return 'cohort';
     if (/check[\s-]?in/.test(t)) return 'checkin';
     if (/journal/.test(t)) return 'journal';
     if (/meal|brunch|lunch|dinner|coffee|eat\b/.test(t)) return 'meal';
@@ -318,11 +319,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
   }
 
   function leafArt(type: string) {
-    const c = TYPES[type];
-    const leaf = 'M0 0 C-15 -26 -13 -60 0 -88 C13 -60 15 -26 0 0Z';
-    const back = [-58, -29, 0, 29, 58].map((a, i) => `<path d="${leaf}" transform="translate(160 176) rotate(${a}) scale(1.3)" fill="${c.leaves[i % 5]}" opacity=".92"/>`).join('');
-    const front = [-44, -15, 15, 44].map((a, i) => `<path d="${leaf}" transform="translate(160 180) rotate(${a}) scale(.9)" fill="${c.leaves[(i + 2) % 5]}" opacity=".95"/>`).join('');
-    return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="150" fill="${c.bg}"/><circle cx="42" cy="40" r="25" fill="#fff" opacity=".75"/><text x="42" y="50" text-anchor="middle" font-size="27">${c.icon}</text>${back}${front}</svg>`;
+    return `<img src="/img/meetings/${type}.svg" alt="" loading="lazy" />`;
   }
 
   function stamp(d: Date) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); }
@@ -409,7 +406,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .meetings-empty { color: var(--color-text-light); padding: var(--space-4) 0; }
 .mcard { flex: 0 0 290px; scroll-snap-align: start; background: #fff; border-radius: 20px; box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; }
 .mart { position: relative; height: 150px; }
-.mart svg { width: 100%; height: 100%; display: block; }
+.mart img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .mlive { position: absolute; left: 12px; bottom: 12px; background: #d62839; color: #fff; font-weight: 700; font-size: var(--text-sm); border-radius: var(--radius-full); padding: 0.2rem 0.8rem; }
 .mtag { position: absolute; right: 12px; top: 12px; background: rgba(255,255,255,0.92); color: var(--color-green-dark); font-weight: 700; font-size: var(--text-xs); border-radius: var(--radius-full); padding: 0.2rem 0.7rem; }
 .mbody { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); flex: 1; }
