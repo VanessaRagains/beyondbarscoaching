@@ -113,19 +113,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="section bg-soft" id="upcoming-events">
     <div class="container text-center">
       <h2 class="section-heading">📅 Upcoming Events</h2>
-      <p class="section-sub">Check back often — new events are added regularly.</p>
-      <div class="calendar-wrap">
-        <iframe
-          src="https://calendar.google.com/calendar/embed?src=3ff40b04552d5439a46741cbeeda7f088f97d63364d3f882e56669bec454f7e1%40group.calendar.google.com&ctz=America%2FLos_Angeles"
-          style="border: 0"
-          width="100%"
-          height="600"
-          frameborder="0"
-          scrolling="no"
-          title="Sober Rebel Club Events Calendar"
-          loading="lazy"
-        ></iframe>
-      </div>
+      <p class="section-sub">Times are Pacific. In-person locations are shared with registered members only.</p>
+      <div class="agenda" id="agenda"><p class="meetings-empty">Loading events…</p></div>
     </div>
   </section>
 
@@ -367,6 +356,22 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
     row.innerHTML = cards.join('');
   }
 
+  function renderAgenda(items: any[]) {
+    const box = document.getElementById('agenda');
+    if (!box) return;
+    let day = '';
+    const html = items.map((ev) => {
+      const title = (ev.summary || '').trim().replace(/^(virtual|in[\s-]?person)\s*:\s*/i, '');
+      const d = new Date(ev.start.dateTime || ev.start.date);
+      const dl = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Los_Angeles' });
+      const t = ev.start.dateTime ? d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }) : 'All day';
+      const head = dl !== day ? `<h3 class="agenda-day">${esc(dl)}</h3>` : '';
+      day = dl;
+      return `${head}<div class="agenda-item"><span class="agenda-time">${esc(t)}</span><span>${esc(title)}</span></div>`;
+    }).join('');
+    box.innerHTML = html || '<p class="meetings-empty">New events are being added soon.</p>';
+  }
+
   let meetingItems: any[] = [];
 
   async function fetchMeetings() {
@@ -382,6 +387,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
         row.innerHTML = '<p class="meetings-empty">New meetings are being added. See the full calendar below.</p>';
         return;
       }
+      renderAgenda(meetingItems);
       meetingItems = meetingItems.slice(0, 12);
       renderMeetings(meetingItems);
     } catch (e) {
@@ -415,4 +421,9 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .mbtn.live { background: var(--color-green-dark); color: #fff; }
 .mbtn.soon { background: var(--color-bg-section); color: var(--color-green-dark); }
 @media (max-width: 480px) { .mcard { flex-basis: 82%; } }
+.agenda { max-width: 640px; margin: var(--space-6) auto 0; text-align: left; background: #fff; border-radius: 20px; box-shadow: var(--shadow-md); padding: var(--space-5); }
+.agenda-day { font-size: var(--text-base); color: var(--color-teal); margin: var(--space-4) 0 var(--space-2); }
+.agenda-day:first-child { margin-top: 0; }
+.agenda-item { display: flex; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-bg-section); }
+.agenda-time { flex: 0 0 5.5rem; font-weight: 700; color: var(--color-green-dark); }
 </style>
