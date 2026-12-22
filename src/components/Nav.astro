@@ -23,7 +23,7 @@ const isActive = (path: string) => {
 
     <ul class="nav-menu" id="nav-menu" role="list">
       <li class="nav-dropdown">
-        <button class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+        <button class="nav-link nav-tab nav-dropdown-toggle" style="--tab:#ae97c6" aria-expanded="false" aria-haspopup="true">
           Work With Me <span class="nav-caret" aria-hidden="true">&#9662;</span>
         </button>
         <ul class="nav-dropdown-menu" role="list">
@@ -35,23 +35,23 @@ const isActive = (path: string) => {
       </li>
 
       <li>
-        <a href={base + 'workbook'} class:list={['nav-link', { active: isActive('/workbook') }]}>Workbook</a>
+        <a href={base + 'workbook'} class:list={['nav-link', 'nav-tab', { active: isActive('/workbook') }]} style="--tab:#E7AD00">Workbook</a>
       </li>
 
       <li>
-        <a href={base + 'sober-rebel-club'} class:list={['nav-link', { active: isActive('/sober-rebel-club') }]}>Sober Rebel Club</a>
+        <a href={base + 'sober-rebel-club'} class:list={['nav-link', 'nav-tab', { active: isActive('/sober-rebel-club') }]} style="--tab:#006974">Sober Rebel Club</a>
       </li>
 
       <li>
-        <a href={base + 'podcast'} class:list={['nav-link', { active: isActive('/podcast') }]}>Podcast</a>
+        <a href={base + 'podcast'} class:list={['nav-link', 'nav-tab', { active: isActive('/podcast') }]} style="--tab:#6A3B7D">Podcast</a>
       </li>
 
       <li>
-        <a href={base + 'blog'} class:list={['nav-link', { active: isActive('/blog') }]}>Blog</a>
+        <a href={base + 'blog'} class:list={['nav-link', 'nav-tab', { active: isActive('/blog') }]} style="--tab:#688662">Blog</a>
       </li>
 
       <li>
-        <a href={base + 'playlist'} class:list={['nav-link', { active: isActive('/playlist') }]}>Playlist</a>
+        <a href={base + 'playlist'} class:list={['nav-link', 'nav-tab', { active: isActive('/playlist') }]} style="--tab:#063831">Playlist</a>
       </li>
 
       <li>
@@ -109,6 +109,22 @@ const isActive = (path: string) => {
   white-space: nowrap;
 }
 .nav-link:hover, .nav-link.active { color: var(--color-teal); }
+
+/* Colored tab under each menu item */
+.nav-tab { position: relative; }
+.nav-tab::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: -6px;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--tab);
+  opacity: 0.85;
+  transition: opacity var(--transition), transform var(--transition);
+}
+.nav-tab:hover::after, .nav-tab.active::after, .nav-dropdown.open .nav-tab::after { opacity: 1; transform: scaleY(1.3); }
 .nav-caret { font-size: 0.6em; transition: transform var(--transition); }
 
 .nav-cta {
@@ -193,6 +209,7 @@ const isActive = (path: string) => {
   }
   .nav-menu.open { display: flex; }
   .nav-link { border-radius: 0; padding: 0.75rem var(--space-6); }
+  .nav-tab::after { left: 0; right: auto; top: 20%; bottom: 20%; width: 5px; height: auto; border-radius: 0 5px 5px 0; }
   .nav-cta { margin: var(--space-2) var(--space-6); border-radius: var(--radius-full); }
   .nav-dropdown-menu {
     position: static;
