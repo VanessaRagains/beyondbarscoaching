@@ -60,7 +60,7 @@ These are TODOs that require input from Vanessa before the site is fully launch-
 ## Sober Rebel Club meetings (calendar-driven)
 
 - The Meetings row on `src/pages/sober-rebel-club.astro`, the top countdown bar, and `/join-the-club` are fed by one public Google Calendar (the ID and a referrer-restricted API key live in that page's script; do not copy the key into docs or other files).
-- **Only club events are shown.** `isClubEvent()` matches titles containing check-in, journal, sober rebel, rebel flow, reflect, seasonal recovery, or starting with `Virtual:` / `In person:`. Other events on that calendar (for example Heart & Soul, BBC Cohort) are intentionally ignored. Name new club events so they match.
+- **Only club events are shown.** `isClubEvent()` matches titles containing check-in, journal, sober rebel, rebel flow, reflect, seasonal recovery, women's meeting (the Monday Heart & Soul hybrid meeting, shown as Hybrid), or starting with `Virtual:` / `In person:`. Other events on that calendar (for example BBC Cohort) are intentionally ignored. Name new club events so they match.
 - Cards show only title, day, time, and length. **Never show locations or meeting links**; member safety depends on it. Real addresses and Meet links must not be in public calendar events.
 - Card artwork is in `public/img/meetings/` (`checkin`, `journal`, `meal`, `flow`, `cohort`, `club` .svg), chosen by `meetingType()` from the title. Join Now (while live) goes to `/join-the-club`; other cards offer Add to Calendar.
 - `/calendar` is the "See All" page and uses the Google Calendar embed, which shows everything on the calendar. It is only club-only once non-club events are moved to a private calendar.
