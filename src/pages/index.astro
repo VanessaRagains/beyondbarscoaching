@@ -34,37 +34,38 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
-  <!-- ── Giving Tuesday spotlight ─────────────────────────────────── -->
+  <!-- ── Year-end giving + Workbook (combined) ───────────────────────
+       In January: delete the block marked "YEAR-END GIVING" below; the workbook stays. -->
   <section class="section-sm gt-spotlight">
     <div class="container">
-      <div class="gt-card">
-        <div class="gt-card-text">
-          <p class="gt-eyebrow">🎁 $6K for 6 Years — December 2026</p>
-          <h2>$6K for 6 Years of Impact</h2>
-          <p>Six years of walking alongside women rebuilding their lives beyond bars. The campaign is still open all month — every gift counts. Join Coach V for <strong>Rebel Flow &amp; Reflect</strong> classes on YouTube, and check the <a href="/sober-rebel-club">Sober Rebel Club</a> tab for our December calendar.</p>
+      <div class="gt-card gt-combined">
+        <!-- YEAR-END GIVING (remove after December) -->
+        <div class="gt-part">
+          <div class="gt-card-text">
+            <p class="gt-eyebrow">🎁 $6K for 6 Years — December 2026</p>
+            <h2>$6K for 6 Years of Impact</h2>
+            <p>Six years of walking alongside women rebuilding their lives beyond bars. The campaign is still open all month — every gift counts. Check the <a href="/sober-rebel-club">Sober Rebel Club</a> tab for our December calendar.</p>
+          </div>
+          <div class="gt-card-cta">
+            <a href="https://givebutter.com/c/6k46yrs" target="_blank" rel="noopener" class="btn btn-primary">💛 Donate Now</a>
+          </div>
         </div>
-        <div class="gt-card-cta">
-          <a href="https://givebutter.com/c/6k46yrs" target="_blank" rel="noopener" class="btn btn-primary">💛 Donate Now</a>
-          <a href="https://www.youtube.com/@vanessaragains" target="_blank" rel="noopener" class="btn btn-secondary">Watch on YouTube →</a>
-        </div>
-      </div>
-    </div>
-  </section>
+        <!-- END YEAR-END GIVING -->
 
-  <!-- ── Workbook feature ─────────────────────────────────────────── -->
-  <section class="section-sm">
-    <div class="container wb-feature">
-      <a href={`${base}workbook`} class="wb-cover">
-        <img src={`${base}img/workbook-cover.png`} alt="Your First 90 Days Beyond BARS workbook cover" loading="lazy" />
-      </a>
-      <div class="wb-text">
-        <p class="gt-eyebrow">📖 The Workbook</p>
-        <h2>Your First 90 Days Beyond BARS</h2>
-        <p>A 90-day coaching workbook and planner for system-impacted women leaving incarceration, rehab, or group homes, and choosing sobriety and stability.</p>
-        <p><strong>$22.99</strong> · Every purchase funds a workbook for someone who can't afford one.</p>
-        <div class="wb-cta">
-          <a href="https://svc.lulu.com/?items=ad105fce-dd5a-4813-9ba6-ea160f9cfa72" target="_blank" rel="noopener" class="btn btn-primary">Get the Workbook</a>
-          <a href={`${base}workbook`} class="btn btn-secondary">See What's Inside</a>
+        <div class="wb-feature">
+          <a href={`${base}workbook`} class="wb-cover">
+            <img src={`${base}img/workbook-cover.png`} alt="Your First 90 Days Beyond BARS workbook cover" loading="lazy" />
+          </a>
+          <div class="wb-text">
+            <p class="gt-eyebrow">📖 The Workbook</p>
+            <h2>Your First 90 Days Beyond BARS</h2>
+            <p>A 90-day coaching workbook and planner for system-impacted women leaving incarceration, rehab, or group homes, and choosing sobriety and stability.</p>
+            <p><strong>$22.99</strong> · Every purchase funds a workbook for someone who can't afford one.</p>
+            <div class="wb-cta">
+              <a href="https://svc.lulu.com/?items=ad105fce-dd5a-4813-9ba6-ea160f9cfa72" target="_blank" rel="noopener" class="btn btn-primary">Get the Workbook</a>
+              <a href={`${base}workbook`} class="btn btn-secondary">See What's Inside</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -377,9 +378,13 @@ const base = import.meta.env.BASE_URL;
 }
 .gt-card-text h2 { font-size: var(--text-2xl); margin-bottom: var(--space-2); }
 .gt-card-text p { color: var(--color-text-light); margin: 0; max-width: 480px; }
+.gt-combined { flex-direction: column; align-items: stretch; gap: var(--space-8); }
+.gt-part { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); flex-wrap: wrap; padding-bottom: var(--space-8); border-bottom: 2px dashed var(--color-gold); }
+.gt-part + .wb-feature { margin-top: 0; }
 .gt-card-cta { display: flex; gap: var(--space-3); flex-wrap: wrap; flex-shrink: 0; }
 @media (max-width: 640px) {
   .gt-card { flex-direction: column; }
+  .gt-part { flex-direction: column; text-align: center; }
   .gt-card-cta { width: 100%; }
 }
 
