@@ -269,7 +269,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
     const cards = items.map((ev) => {
       const raw = (ev.summary || '').trim();
       const inPerson = /^in[\s-]?person\s*:/i.test(raw);
-      const hybrid = /hybrid|women.?s meeting|voices? of recovery/i.test(raw);
+      const hybrid = /hybrid|heart\s*&\s*soul|voices? of recovery/i.test(raw);
       const title = raw.replace(/^(virtual|in[\s-]?person)\s*:\s*/i, '').replace(/\s*\((hybrid|virtual|in[\s-]?person)\)\s*/i, '').replace(/\s*\|\s*heart\s*&\s*soul.*$/i, '').trim();
       const place = /voices? of recovery/i.test(raw) ? 'Virtual + Voices of Recovery' : (/heart\s*&\s*soul/i.test(raw) ? 'Virtual + Heart & Soul' : '');
       const type = meetingType(title);
