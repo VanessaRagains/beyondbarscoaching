@@ -249,10 +249,11 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
     try {
       const now = new Date().toISOString();
-      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=1&orderBy=startTime&singleEvents=true`;
+      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=30&orderBy=startTime&singleEvents=true`;
       const res  = await fetch(url);
       const data = await res.json();
 
+      data.items = (data.items || []).filter((e: any) => e.summary && /check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|^(virtual|in[\s-]?person)\s*:/i.test(e.summary));
       if (!data.items || data.items.length === 0) {
         el.textContent = 'No upcoming events scheduled yet — check back soon!';
         if (label) label.textContent = '🗓 Sober Rebel Club:';
@@ -308,6 +309,11 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
     flow:    { icon: '🧘', bg: '#e6eee4', leaves: ['#688662', '#006974', '#E7AD00', '#ae97c6', '#063831'] },
     club:    { icon: '🌿', bg: '#dfe9e6', leaves: ['#063831', '#688662', '#ae97c6', '#E7AD00', '#006974'] },
   };
+
+  // Only club events appear on the page; other items on the calendar are ignored.
+  function isClubEvent(e: any) {
+    return !!e.summary && /check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|^(virtual|in[\s-]?person)\s*:/i.test(e.summary);
+  }
 
   function esc(t: string) {
     return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -368,14 +374,15 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
     if (!row) return;
     try {
       const now = new Date().toISOString();
-      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=12&orderBy=startTime&singleEvents=true`;
+      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=30&orderBy=startTime&singleEvents=true`;
       const res = await fetch(url);
       const data = await res.json();
-      meetingItems = (data.items || []).filter((e: any) => e.summary && !/^busy$/i.test(e.summary.trim()));
+      meetingItems = (data.items || []).filter(isClubEvent);
       if (meetingItems.length === 0) {
         row.innerHTML = '<p class="meetings-empty">New meetings are being added. See the full calendar below.</p>';
         return;
       }
+      meetingItems = meetingItems.slice(0, 12);
       renderMeetings(meetingItems);
     } catch (e) {
       row.innerHTML = '<p class="meetings-empty">See the calendar below for upcoming meetings.</p>';
