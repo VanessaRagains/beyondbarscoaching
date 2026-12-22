@@ -249,7 +249,8 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
   function meetingType(title: string) {
     const t = title.toLowerCase();
     if (/cohort|bbc/.test(t)) return 'cohort';
-    if (/check[\s-]?in|women.?s meeting|voices? of recovery/.test(t)) return 'checkin';
+    if (/women.?s meeting|voices? of recovery/.test(t)) return 'checkin';
+    if (/check[\s-]?in/.test(t)) return 'mood';
     if (/journal/.test(t)) return 'journal';
     if (/meal|brunch|lunch|dinner|coffee|eat\b/.test(t)) return 'meal';
     if (/flow|yoga|reflect/.test(t)) return 'flow';
