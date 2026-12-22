@@ -10,7 +10,7 @@ const posts = (await getCollection('blog')).sort((a, b) => {
 });
 
 const fmt = (d: Date) =>
-  new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+  new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(d);
 ---
 
 <BaseLayout

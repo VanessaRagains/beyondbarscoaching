@@ -208,8 +208,10 @@ const base = import.meta.env.BASE_URL;
       <p class="section-sub">Download these tools to start your journey today.</p>
       <div class="safety-row">
         <a href={`${base}downloads/holiday-dopamine-menu.pdf`} class="btn btn-secondary" target="_blank" rel="noopener">🎄 Holiday Cheat Sheet</a>
+        <a href={`${base}downloads/winter-body-cheat-sheet.pdf`} class="btn btn-secondary" target="_blank" rel="noopener">❄️ Winter Body Cheat Sheet</a>
         <a href={`${base}downloads/support-coaching-safety.pdf`} class="btn btn-primary" target="_blank" rel="noopener">🛟 Support, Coaching &amp; Safety</a>
       </div>
+      <p class="safety-es"><a href={`${base}downloads/guia-de-invierno-para-el-cuerpo.pdf`} target="_blank" rel="noopener">🇪🇸 Guía de invierno en español aquí →</a></p>
       <p class="pillar-question">What do you need support with right now?</p>
       <div class="pillar-grid">
         <div class="pillar pillar-nourishment">
@@ -453,6 +455,8 @@ const base = import.meta.env.BASE_URL;
 .resource-item { display: flex; flex-direction: column; gap: var(--space-1); }
 .resource-es { font-size: var(--text-sm); color: var(--color-teal); text-decoration: underline; text-align: center; }
 .safety-row { margin-top: var(--space-5); display: flex; justify-content: center; gap: var(--space-3); flex-wrap: wrap; }
+.safety-es { text-align: center; margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.safety-es a { color: var(--color-teal); font-weight: 600; }
 .pillar-question { font-size: var(--text-lg); font-weight: 700; margin-top: var(--space-6); }
 .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); margin-top: var(--space-6); align-items: stretch; }
 .pillar { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border-radius: var(--radius-xl); background: var(--color-bg-soft); border-top: 6px solid; }
