@@ -46,7 +46,7 @@ These are TODOs that require input from Vanessa before the site is fully launch-
 | Givebutter URL — CREW Partnership | `src/pages/💛-choose-your-impact.astro` |
 | Givebutter URL — Tech/Ops | `src/pages/💛-choose-your-impact.astro` |
 | Givebutter URL — Workbook stock | `src/pages/💛-choose-your-impact.astro` |
-| Google Form link for club sign-ups | `JOIN_FORM_URL` in `src/pages/join-the-club.astro` |
+| (done) Club sign-up form is set as JOIN_FORM_URL in src/pages/join-the-club.astro and the Join CTA on sober-rebel-club.astro | n/a |
 
 ## Pre-launch tasks (run once, before GoDaddy is cancelled)
 
