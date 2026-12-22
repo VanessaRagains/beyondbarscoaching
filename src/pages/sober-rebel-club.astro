@@ -189,7 +189,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
     try {
       const now = new Date().toISOString();
-      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=30&orderBy=startTime&singleEvents=true`;
+      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=100&orderBy=startTime&singleEvents=true`;
       const res  = await fetch(url);
       const data = await res.json();
 
@@ -298,7 +298,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
     if (!row) return;
     try {
       const now = new Date().toISOString();
-      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=30&orderBy=startTime&singleEvents=true`;
+      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=100&orderBy=startTime&singleEvents=true`;
       const res = await fetch(url);
       const data = await res.json();
       meetingItems = (data.items || []).filter(isClubEvent);
