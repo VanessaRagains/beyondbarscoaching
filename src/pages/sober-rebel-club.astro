@@ -270,7 +270,8 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
       const raw = (ev.summary || '').trim();
       const inPerson = /^in[\s-]?person\s*:/i.test(raw);
       const hybrid = /hybrid|women.?s meeting|voices? of recovery/i.test(raw);
-      const title = raw.replace(/^(virtual|in[\s-]?person)\s*:\s*/i, '').replace(/\s*\((hybrid|virtual|in[\s-]?person)\)\s*/i, '').trim();
+      const title = raw.replace(/^(virtual|in[\s-]?person)\s*:\s*/i, '').replace(/\s*\((hybrid|virtual|in[\s-]?person)\)\s*/i, '').replace(/\s*\|\s*heart\s*&\s*soul.*$/i, '').trim();
+      const place = /voices? of recovery/i.test(raw) ? 'Virtual + Voices of Recovery' : (/heart\s*&\s*soul/i.test(raw) ? 'Virtual + Heart & Soul' : '');
       const type = meetingType(title);
       const startStr = ev.start.dateTime || ev.start.date;
       const endStr = ev.end.dateTime || ev.end.date;
@@ -287,7 +288,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
       const button = live
         ? `<a class="btn mbtn live" href="${JOIN_URL}">Join Now</a>`
         : `<a class="btn mbtn soon" href="${gcal}" target="_blank" rel="noopener">Add to Calendar</a>`;
-      return `<article class="mcard"><div class="mart">${leafArt(type)}${live ? '<span class="mlive">Live Now</span>' : ''}<span class="mtag">${tag}</span></div><div class="mbody"><p class="mhost"><img class="mhost-img" src="/img/coach-v.jpg" alt="" width="44" height="44">Coach V</p><h3>${esc(title)}</h3><p class="mtime">${esc(when)}</p><a class="mlearn" href="${JOIN_URL}">Learn more ›</a>${button}</div></article>`;
+      return `<article class="mcard"><div class="mart">${leafArt(type)}${live ? '<span class="mlive">Live Now</span>' : ''}<span class="mtag">${tag}</span></div><div class="mbody"><p class="mhost"><img class="mhost-img" src="/img/coach-v.jpg" alt="" width="44" height="44">Coach V</p><h3>${esc(title)}</h3><p class="mtime">${esc(when)}</p>${place ? `<p class="mplace">📍 ${esc(place)}</p>` : ''}<a class="mlearn" href="${JOIN_URL}">Learn more ›</a>${button}</div></article>`;
     });
     row.innerHTML = cards.join('');
   }
@@ -332,6 +333,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .mlive { position: absolute; left: 12px; bottom: 12px; background: #d62839; color: #fff; font-weight: 700; font-size: var(--text-sm); border-radius: var(--radius-full); padding: 0.2rem 0.8rem; }
 .mtag { position: absolute; right: 12px; top: 12px; background: rgba(255,255,255,0.92); color: var(--color-green-dark); font-weight: 700; font-size: var(--text-xs); border-radius: var(--radius-full); padding: 0.2rem 0.7rem; }
 .mbody { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); flex: 1; }
+.mplace { font-size: var(--text-sm); color: var(--color-teal-dark); font-weight: 600; margin: 2px 0 0; }
 .mhost { display: flex; align-items: center; gap: 10px; font-size: var(--text-sm); color: var(--color-text-light); margin: 0; }
 .mhost-img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-brand-light); flex-shrink: 0; }
 .mbody h3 { font-size: var(--text-lg); margin: 0; }
