@@ -286,7 +286,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
       const button = live
         ? `<a class="btn mbtn live" href="${JOIN_URL}">Join Now</a>`
         : `<a class="btn mbtn soon" href="${gcal}" target="_blank" rel="noopener">Add to Calendar</a>`;
-      return `<article class="mcard"><div class="mart">${leafArt(type)}${live ? '<span class="mlive">Live Now</span>' : ''}<span class="mtag">${tag}</span></div><div class="mbody"><p class="mhost">🌿 Coach V</p><h3>${esc(title)}</h3><p class="mtime">${esc(when)}</p><a class="mlearn" href="${JOIN_URL}">Learn more ›</a>${button}</div></article>`;
+      return `<article class="mcard"><div class="mart">${leafArt(type)}${live ? '<span class="mlive">Live Now</span>' : ''}<span class="mtag">${tag}</span></div><div class="mbody"><p class="mhost"><img class="mhost-img" src="/img/coach-v.jpg" alt="" width="28" height="28">Coach V</p><h3>${esc(title)}</h3><p class="mtime">${esc(when)}</p><a class="mlearn" href="${JOIN_URL}">Learn more ›</a>${button}</div></article>`;
     });
     row.innerHTML = cards.join('');
   }
@@ -331,7 +331,8 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .mlive { position: absolute; left: 12px; bottom: 12px; background: #d62839; color: #fff; font-weight: 700; font-size: var(--text-sm); border-radius: var(--radius-full); padding: 0.2rem 0.8rem; }
 .mtag { position: absolute; right: 12px; top: 12px; background: rgba(255,255,255,0.92); color: var(--color-green-dark); font-weight: 700; font-size: var(--text-xs); border-radius: var(--radius-full); padding: 0.2rem 0.7rem; }
 .mbody { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); flex: 1; }
-.mhost { font-size: var(--text-sm); color: var(--color-text-light); margin: 0; }
+.mhost { display: flex; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--color-text-light); margin: 0; }
+.mhost-img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-brand-light); flex-shrink: 0; }
 .mbody h3 { font-size: var(--text-lg); margin: 0; }
 .mtime { color: var(--color-text-light); font-size: var(--text-sm); margin: 0; }
 .mlearn { font-size: var(--text-sm); color: var(--color-text); margin-bottom: var(--space-3); }
