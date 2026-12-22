@@ -175,7 +175,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
   // Only Sober Rebel Club events are shown; anything else on the calendar is ignored.
   function isClubEvent(e: any) {
-    return !!e.summary && /check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|women.?s meeting|^(virtual|in[\s-]?person)\s*:/i.test(e.summary);
+    return !!e.summary && /check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|women.?s meeting|voices? of recovery|^(virtual|in[\s-]?person)\s*:/i.test(e.summary);
   }
 
   let targetDate: Date | null = null;
@@ -249,7 +249,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
   function meetingType(title: string) {
     const t = title.toLowerCase();
     if (/cohort|bbc/.test(t)) return 'cohort';
-    if (/check[\s-]?in|women.?s meeting/.test(t)) return 'checkin';
+    if (/check[\s-]?in|women.?s meeting|voices? of recovery/.test(t)) return 'checkin';
     if (/journal/.test(t)) return 'journal';
     if (/meal|brunch|lunch|dinner|coffee|eat\b/.test(t)) return 'meal';
     if (/flow|yoga|reflect/.test(t)) return 'flow';
@@ -269,7 +269,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
     const cards = items.map((ev) => {
       const raw = (ev.summary || '').trim();
       const inPerson = /^in[\s-]?person\s*:/i.test(raw);
-      const hybrid = /\(hybrid\)/i.test(raw);
+      const hybrid = /hybrid|women.?s meeting|voices? of recovery/i.test(raw);
       const title = raw.replace(/^(virtual|in[\s-]?person)\s*:\s*/i, '').replace(/\s*\((hybrid|virtual|in[\s-]?person)\)\s*/i, '').trim();
       const type = meetingType(title);
       const startStr = ev.start.dateTime || ev.start.date;
