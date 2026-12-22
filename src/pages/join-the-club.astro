@@ -19,6 +19,15 @@ const JOIN_FORM_URL = '';
     </div>
   </section>
 
+  <section class="section-sm">
+    <div class="container">
+      <div class="card card-body already-box">
+        <h2>🟢 Already registered? Joining a meeting now?</h2>
+        <p>Open the <strong>meeting link in your welcome message</strong> (check your texts or email). You'll wait in the virtual waiting room until Coach V lets you in. Can't find your link? Text <a href="sms:+16503076592">(650) 307-6592</a> and I'll send it again.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container join-grid">
       <div class="card card-body">
@@ -57,12 +66,15 @@ const JOIN_FORM_URL = '';
 
   <section class="section-sm bg-soft text-center">
     <div class="container">
-      <a href="/sober-rebel-club#upcoming-events" class="btn btn-secondary">See upcoming meetings</a>
+      <a href="/sober-rebel-club#meetings" class="btn btn-secondary">See upcoming meetings</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+.already-box { max-width: 1000px; margin-inline: auto; border: 2px solid var(--color-teal); text-align: center; }
+.already-box h2 { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+.already-box p { color: var(--color-text-light); margin: 0; }
 .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); max-width: 1000px; margin-inline: auto; }
 .join-grid h2 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
 .join-steps, .join-guides { padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-3); }
