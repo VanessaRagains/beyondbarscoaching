@@ -161,15 +161,6 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .src-pillar p { color: var(--color-text-light); font-size: var(--text-sm); }
 
 /* Calendar */
-.calendar-wrap {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--color-brand-subtle);
-  max-width: 900px;
-  margin: 0 auto;
-}
-
 /* Retreat */
 .retreat-section { background: var(--color-green-dark); }
 .retreat-inner { max-width: 640px; margin: 0 auto; }
@@ -181,6 +172,11 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 <script>
   const CALENDAR_ID = '3ff40b04552d5439a46741cbeeda7f088f97d63364d3f882e56669bec454f7e1@group.calendar.google.com';
   const API_KEY     = 'AIzaSyBk9L2xQmzqI83AEWWlJyNoYIwxtUBDo-4';
+
+  // Only Sober Rebel Club events are shown; anything else on the calendar is ignored.
+  function isClubEvent(e: any) {
+    return !!e.summary && /check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|^(virtual|in[\s-]?person)\s*:/i.test(e.summary);
+  }
 
   let targetDate: Date | null = null;
   let eventName = '';
@@ -197,7 +193,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
       const res  = await fetch(url);
       const data = await res.json();
 
-      data.items = (data.items || []).filter((e: any) => e.summary && /check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|^(virtual|in[\s-]?person)\s*:/i.test(e.summary));
+      data.items = (data.items || []).filter(isClubEvent);
       if (!data.items || data.items.length === 0) {
         el.textContent = 'No upcoming events scheduled yet — check back soon!';
         if (label) label.textContent = '🗓 Sober Rebel Club:';
@@ -246,19 +242,6 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
   // ── Meetings row (titles, days and times only: never locations or links) ──
   const JOIN_URL = '/join-the-club';
-  const TYPES: Record<string, { icon: string; bg: string; leaves: string[] }> = {
-    checkin: { icon: '💬', bg: '#dff0f1', leaves: ['#006974', '#688662', '#ae97c6', '#E7AD00', '#6A3B7D'] },
-    journal: { icon: '📓', bg: '#efe6f5', leaves: ['#6A3B7D', '#ae97c6', '#E7AD00', '#006974', '#688662'] },
-    meal:    { icon: '🍽️', bg: '#fbf1cf', leaves: ['#E7AD00', '#688662', '#006974', '#ae97c6', '#6A3B7D'] },
-    flow:    { icon: '🧘', bg: '#e6eee4', leaves: ['#688662', '#006974', '#E7AD00', '#ae97c6', '#063831'] },
-    club:    { icon: '🌿', bg: '#dfe9e6', leaves: ['#063831', '#688662', '#ae97c6', '#E7AD00', '#006974'] },
-  };
-
-  // Only club events appear on the page; other items on the calendar are ignored.
-  function isClubEvent(e: any) {
-    return !!e.summary && /check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|^(virtual|in[\s-]?person)\s*:/i.test(e.summary);
-  }
-
   function esc(t: string) {
     return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }

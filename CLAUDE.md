@@ -15,7 +15,7 @@ This is a static Astro site for [beyondbarscoaching.org](https://beyondbarscoach
 
 **Local images only.** No `img1.wsimg.com` or `wsimg.com` URLs in committed files — these are the GoDaddy CDN and will break once the subscription is cancelled. Images belong in `public/img/`, PDFs in `public/downloads/`.
 
-**GA4 placeholder.** `src/layouts/BaseLayout.astro` has `G-XXXXXXXXXX` as the GA4 ID — replace it when Vanessa provides the real Measurement ID.
+**GA4.** The real Measurement ID is set in `src/layouts/BaseLayout.astro`.
 
 ## Adding a blog post
 
@@ -46,7 +46,7 @@ These are TODOs that require input from Vanessa before the site is fully launch-
 | Givebutter URL — CREW Partnership | `src/pages/💛-choose-your-impact.astro` |
 | Givebutter URL — Tech/Ops | `src/pages/💛-choose-your-impact.astro` |
 | Givebutter URL — Workbook stock | `src/pages/💛-choose-your-impact.astro` |
-| GA4 Measurement ID | `src/layouts/BaseLayout.astro` |
+| Google Form link for club sign-ups | `JOIN_FORM_URL` in `src/pages/join-the-club.astro` |
 
 ## Pre-launch tasks (run once, before GoDaddy is cancelled)
 
@@ -56,6 +56,15 @@ These are TODOs that require input from Vanessa before the site is fully launch-
 2. **Assets from GoDaddy CDN:** Download the 9 PDFs and all site images (logo, OG image, board photos, Choose Your Impact card images) from `img1.wsimg.com` and commit them to `public/downloads/` and `public/img/`.
 
 3. **Delete the placeholder post** at `src/content/blog/placeholder.md` once real posts are migrated.
+
+## Sober Rebel Club meetings (calendar-driven)
+
+- The Meetings row on `src/pages/sober-rebel-club.astro`, the top countdown bar, and `/join-the-club` are fed by one public Google Calendar (the ID and a referrer-restricted API key live in that page's script; do not copy the key into docs or other files).
+- **Only club events are shown.** `isClubEvent()` matches titles containing check-in, journal, sober rebel, rebel flow, reflect, seasonal recovery, or starting with `Virtual:` / `In person:`. Other events on that calendar (for example Heart & Soul, BBC Cohort) are intentionally ignored. Name new club events so they match.
+- Cards show only title, day, time, and length. **Never show locations or meeting links**; member safety depends on it. Real addresses and Meet links must not be in public calendar events.
+- Card artwork is in `public/img/meetings/` (`checkin`, `journal`, `meal`, `flow`, `cohort`, `club` .svg), chosen by `meetingType()` from the title. Join Now (while live) goes to `/join-the-club`; other cards offer Add to Calendar.
+- `/calendar` is the "See All" page and uses the Google Calendar embed, which shows everything on the calendar. It is only club-only once non-club events are moved to a private calendar.
+- The API key only works on beyondbarscoaching.org, so the calendar data does not load on localhost (403 in the console is expected).
 
 ## Org reference
 
