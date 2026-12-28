@@ -245,8 +245,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
   const JOIN_URL = '/join-the-club';
 
   // Open-house events anyone may join directly, no sign-up first. This is the only
-  // exception to "no meeting links on the site": it applies to one date, and the
-  // button appears 15 minutes before the start. All other meetings stay registration-first.
+  // exception to "no meeting links on the site": it applies to one date only. All other meetings stay registration-first.
   const OPEN_EVENTS = [
     { title: /nye|new year/i, date: '2026-12-31', url: 'https://meet.google.com/dek-nwob-haz' },
   ];
@@ -297,10 +296,9 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
       const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Sober Rebel Club: ' + title)}&dates=${stamp(start)}/${stamp(end)}&details=${encodeURIComponent('Get the details and guidelines at https://beyondbarscoaching.org/join-the-club')}`;
       const ptDate = start.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
       const open = OPEN_EVENTS.find((o) => o.date === ptDate && o.title.test(raw));
-      const doorsOpen = !!open && !allDay && now >= start.getTime() - 15 * 60000 && now <= end.getTime();
       const openNote = open ? '<p class="mplace">🎉 Open to all women, no sign-up needed</p>' : '';
-      const button = open && doorsOpen
-        ? `<a class="btn mbtn live" href="${open.url}" target="_blank" rel="noopener">Join Now</a>`
+      const button = open
+        ? `<a class="btn mbtn live" href="${open.url}" target="_blank" rel="noopener">Click To Join!</a>`
         : live
         ? `<a class="btn mbtn live" href="${JOIN_URL}">Join Now</a>`
         : `<a class="btn mbtn soon" href="${gcal}" target="_blank" rel="noopener">Add to Calendar</a>`;
