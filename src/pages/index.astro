@@ -1,4 +1,5 @@
 ---
+import Countdown from '../components/Countdown.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import VanessaImage from '../assets/vanessa-ragains.jpg';
@@ -12,6 +13,10 @@ const base = import.meta.env.BASE_URL;
   title="Beyond BARS Coaching"
   description="Beyond BARS Coaching supports alcohol-free women—especially those who are system-impacted—in rebuilding safety, self-trust, and stability through trauma-informed coaching, nervous-system education, and community connection."
 >
+
+  <a href={`${base}sober-rebel-club#meetings`} aria-label="See upcoming Sober Rebel Club meetings" style="display:block; text-decoration:none;">
+    <Countdown />
+  </a>
 
   <!-- ── Hero ─────────────────────────────────────────────────────── -->
   <section class="section">

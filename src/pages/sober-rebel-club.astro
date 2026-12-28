@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Countdown from '../components/Countdown.astro';
 ---
 
 <BaseLayout
@@ -7,13 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="The Sober Rebel Club for Women is an alcohol-free community for system-impacted women choosing sobriety, connection, and growth — online and IRL in the Bay Area."
 >
 
-  <!-- ── Countdown ticker ──────────────────────────────────────────── -->
-  <div class="ticker-bar">
-    <div class="ticker-inner">
-      <span class="ticker-label">🗓 <span id="event-name">Next Sober Rebel Event:</span></span>
-      <span id="countdown" class="ticker-countdown">Loading…</span>
-    </div>
-  </div>
+  <Countdown />
 
   <!-- ── What is the Sober Rebel Club ─────────────────────────────── -->
   <section class="section-sm bg-soft text-center">
@@ -115,19 +110,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .page-sub { color: var(--color-text-light); font-size: var(--text-lg); margin-top: var(--space-3); max-width: 600px; margin-inline: auto; }
 
 /* Ticker */
-.ticker-bar {
-  background: var(--color-green-dark);
-  color: #fff;
-  padding: 0.6rem var(--space-4);
-  text-align: center;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-.ticker-inner { display: flex; align-items: center; justify-content: center; gap: var(--space-3); flex-wrap: wrap; }
-.ticker-label { color: var(--color-gold); text-transform: uppercase; font-size: var(--text-xs); letter-spacing: 0.08em; }
-.ticker-countdown { color: #fff; font-family: var(--font-heading); font-size: var(--text-base); }
-
 /* Video */
 .intro-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-8, 3rem); align-items: center; text-align: left; max-width: 1000px; margin: 0 auto; }
 .intro-text .page-sub { margin-inline: 0; }
@@ -170,76 +152,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 </style>
 
 <script>
-  const CALENDAR_ID = '3ff40b04552d5439a46741cbeeda7f088f97d63364d3f882e56669bec454f7e1@group.calendar.google.com';
-  const API_KEY     = 'AIzaSyBk9L2xQmzqI83AEWWlJyNoYIwxtUBDo-4';
-
-  // Only Sober Rebel Club events are shown; anything else on the calendar is ignored.
-  function isClubEvent(e: any) {
-    // A 🚫 or "canceled" in the title hides that date from the cards and countdown.
-    return !!e.summary && !/🚫|cancell?ed/i.test(e.summary) && /bbc cohort|check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|women.?s meeting|voices? of recovery|^(virtual|in[\s-]?person)\s*:/i.test(e.summary);
-  }
-
-  let targetDate: Date | null = null;
-  let eventName = '';
-  let countdownInterval: ReturnType<typeof setInterval> | null = null;
-
-  async function fetchNextEvent() {
-    const el    = document.getElementById('countdown');
-    const label = document.getElementById('event-name');
-    if (!el) return;
-
-    try {
-      const now = new Date().toISOString();
-      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=100&orderBy=startTime&singleEvents=true`;
-      const res  = await fetch(url);
-      const data = await res.json();
-
-      data.items = (data.items || []).filter(isClubEvent);
-      if (!data.items || data.items.length === 0) {
-        el.textContent = 'No upcoming events scheduled yet — check back soon!';
-        if (label) label.textContent = '🗓 Sober Rebel Club:';
-        return;
-      }
-
-      const event = data.items[0];
-      eventName   = event.summary || 'Next Event';
-      const start = event.start.dateTime || event.start.date;
-      targetDate  = new Date(start);
-
-      if (label) label.textContent = eventName + ':';
-
-      startCountdown(el);
-    } catch (e) {
-      const el = document.getElementById('countdown');
-      if (el) el.textContent = 'See the calendar page for the next event';
-    }
-  }
-
-  function startCountdown(el: HTMLElement) {
-    if (countdownInterval) clearInterval(countdownInterval);
-    tick(el);
-    countdownInterval = setInterval(() => tick(el), 1000);
-  }
-
-  function tick(el: HTMLElement) {
-    if (!targetDate) return;
-    const diff = targetDate.getTime() - Date.now();
-
-    if (diff <= 0) {
-      el.textContent = '🎉 Happening now!';
-      if (countdownInterval) clearInterval(countdownInterval);
-      return;
-    }
-
-    const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-    el.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-  }
-
-  fetchNextEvent();
+  import { CALENDAR_ID, API_KEY, isClubEvent } from '../lib/clubEvents';
 
   // ── Meetings row (titles, days and times only: never locations or links) ──
   const JOIN_URL = '/join-the-club';

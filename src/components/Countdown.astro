@@ -1,0 +1,91 @@
+---
+// Next-event countdown bar, used on the home page and the Sober Rebel Club page.
+---
+  <!-- ── Countdown ticker ──────────────────────────────────────────── -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <span class="ticker-label">🗓 <span id="event-name">Next Sober Rebel Event:</span></span>
+      <span id="countdown" class="ticker-countdown">Loading…</span>
+    </div>
+  </div>
+
+<script>
+  import { CALENDAR_ID, API_KEY, isClubEvent } from '../lib/clubEvents';
+
+  let targetDate: Date | null = null;
+  let eventName = '';
+  let countdownInterval: ReturnType<typeof setInterval> | null = null;
+
+  async function fetchNextEvent() {
+    const el    = document.getElementById('countdown');
+    const label = document.getElementById('event-name');
+    if (!el) return;
+
+    try {
+      const now = new Date().toISOString();
+      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${API_KEY}&timeMin=${now}&maxResults=100&orderBy=startTime&singleEvents=true`;
+      const res  = await fetch(url);
+      const data = await res.json();
+
+      data.items = (data.items || []).filter(isClubEvent);
+      if (!data.items || data.items.length === 0) {
+        el.textContent = 'No upcoming events scheduled yet — check back soon!';
+        if (label) label.textContent = '🗓 Sober Rebel Club:';
+        return;
+      }
+
+      const event = data.items[0];
+      eventName   = event.summary || 'Next Event';
+      const start = event.start.dateTime || event.start.date;
+      targetDate  = new Date(start);
+
+      if (label) label.textContent = eventName + ':';
+
+      startCountdown(el);
+    } catch (e) {
+      const el = document.getElementById('countdown');
+      if (el) el.textContent = 'See the calendar page for the next event';
+    }
+  }
+
+  function startCountdown(el: HTMLElement) {
+    if (countdownInterval) clearInterval(countdownInterval);
+    tick(el);
+    countdownInterval = setInterval(() => tick(el), 1000);
+  }
+
+  function tick(el: HTMLElement) {
+    if (!targetDate) return;
+    const diff = targetDate.getTime() - Date.now();
+
+    if (diff <= 0) {
+      el.textContent = '🎉 Happening now!';
+      if (countdownInterval) clearInterval(countdownInterval);
+      return;
+    }
+
+    const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    el.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  fetchNextEvent();
+</script>
+
+<style>
+.ticker-bar {
+  background: var(--color-green-dark);
+  color: #fff;
+  padding: 0.6rem var(--space-4);
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.ticker-inner { display: flex; align-items: center; justify-content: center; gap: var(--space-3); flex-wrap: wrap; }
+.ticker-label { color: var(--color-gold); text-transform: uppercase; font-size: var(--text-xs); letter-spacing: 0.08em; }
+.ticker-countdown { color: #fff; font-family: var(--font-heading); font-size: var(--text-base); }
+</style>
