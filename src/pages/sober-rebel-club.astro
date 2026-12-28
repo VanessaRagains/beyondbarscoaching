@@ -296,7 +296,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
       const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Sober Rebel Club: ' + title)}&dates=${stamp(start)}/${stamp(end)}&details=${encodeURIComponent('Get the details and guidelines at https://beyondbarscoaching.org/join-the-club')}`;
       const ptDate = start.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
       const open = OPEN_EVENTS.find((o) => o.date === ptDate && o.title.test(raw));
-      const openNote = open ? '<p class="mplace">🎉 Open to all women, no sign-up needed</p>' : '';
+      const openNote = open ? '<p class="mplace">🏳️‍🌈 For women, no sign-up needed. LGBTQIA+ and BIPOC communities welcome.</p>' : '';
       const button = open
         ? `<a class="btn mbtn live" href="${open.url}" target="_blank" rel="noopener">Click To Join!</a>`
         : live
