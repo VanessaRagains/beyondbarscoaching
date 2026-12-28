@@ -302,7 +302,7 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
         : live
         ? `<a class="btn mbtn live" href="${JOIN_URL}">Join Now</a>`
         : `<a class="btn mbtn soon" href="${gcal}" target="_blank" rel="noopener">Add to Calendar</a>`;
-      return `<article class="mcard"><div class="mart">${leafArt(type)}${live ? '<span class="mlive">Live Now</span>' : ''}<span class="mtag">${tag}</span></div><div class="mbody"><p class="mhost"><img class="mhost-img" src="/img/coach-v.jpg" alt="" width="44" height="44">Coach V</p><h3>${esc(title)}</h3><p class="mtime">${esc(when)}</p>${place ? `<p class="mplace">📍 ${esc(place)}</p>` : ''}${openNote || '<p class="mwelcome">🏳️‍🌈 LGBTQIA+ and BIPOC communities welcome</p>'}<a class="mlearn" href="${JOIN_URL}">Learn more ›</a>${button}</div></article>`;
+      return `<article class="mcard"><div class="mart">${leafArt(type)}${live ? '<span class="mlive">Live Now</span>' : ''}<span class="mtag">${tag}</span></div><div class="mbody"><p class="mhost"><img class="mhost-img" src="/img/coach-v.jpg" alt="" width="44" height="44">Coach V</p><h3>${esc(title)}</h3><p class="mtime">${esc(when)}</p>${place ? `<p class="mplace">📍 ${esc(place)}</p>` : (tag === 'Virtual' ? '<p class="mplace">💻 Google Meet</p>' : '')}${openNote || '<p class="mwelcome">🏳️‍🌈 LGBTQIA+ and BIPOC communities welcome</p>'}<a class="mlearn" href="${JOIN_URL}">Learn more ›</a>${button}</div></article>`;
     });
     row.innerHTML = cards.join('');
   }
