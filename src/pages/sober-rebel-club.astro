@@ -242,6 +242,13 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
   // ── Meetings row (titles, days and times only: never locations or links) ──
   const JOIN_URL = '/join-the-club';
+
+  // Open-house events anyone may join directly, no sign-up first. This is the only
+  // exception to "no meeting links on the site": it applies to one date, and the
+  // button appears 15 minutes before the start. All other meetings stay registration-first.
+  const OPEN_EVENTS = [
+    { title: /nye|new year/i, date: '2026-12-31', url: 'https://meet.google.com/dek-nwob-haz' },
+  ];
   function esc(t: string) {
     return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -287,10 +294,16 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
         : start.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }) + (mins > 0 && mins < 600 ? ` • ${mins} min` : '');
       const tag = hybrid ? 'Hybrid' : (inPerson || type === 'meal' ? 'In person' : 'Virtual');
       const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Sober Rebel Club: ' + title)}&dates=${stamp(start)}/${stamp(end)}&details=${encodeURIComponent('Get the details and guidelines at https://beyondbarscoaching.org/join-the-club')}`;
-      const button = live
+      const ptDate = start.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+      const open = OPEN_EVENTS.find((o) => o.date === ptDate && o.title.test(raw));
+      const doorsOpen = !!open && !allDay && now >= start.getTime() - 15 * 60000 && now <= end.getTime();
+      const openNote = open ? '<p class="mplace">🎉 Open to all women, no sign-up needed</p>' : '';
+      const button = open && doorsOpen
+        ? `<a class="btn mbtn live" href="${open.url}" target="_blank" rel="noopener">Join Now</a>`
+        : live
         ? `<a class="btn mbtn live" href="${JOIN_URL}">Join Now</a>`
         : `<a class="btn mbtn soon" href="${gcal}" target="_blank" rel="noopener">Add to Calendar</a>`;
-      return `<article class="mcard"><div class="mart">${leafArt(type)}${live ? '<span class="mlive">Live Now</span>' : ''}<span class="mtag">${tag}</span></div><div class="mbody"><p class="mhost"><img class="mhost-img" src="/img/coach-v.jpg" alt="" width="44" height="44">Coach V</p><h3>${esc(title)}</h3><p class="mtime">${esc(when)}</p>${place ? `<p class="mplace">📍 ${esc(place)}</p>` : ''}<a class="mlearn" href="${JOIN_URL}">Learn more ›</a>${button}</div></article>`;
+      return `<article class="mcard"><div class="mart">${leafArt(type)}${live ? '<span class="mlive">Live Now</span>' : ''}<span class="mtag">${tag}</span></div><div class="mbody"><p class="mhost"><img class="mhost-img" src="/img/coach-v.jpg" alt="" width="44" height="44">Coach V</p><h3>${esc(title)}</h3><p class="mtime">${esc(when)}</p>${place ? `<p class="mplace">📍 ${esc(place)}</p>` : ''}${openNote}<a class="mlearn" href="${JOIN_URL}">Learn more ›</a>${button}</div></article>`;
     });
     row.innerHTML = cards.join('');
   }
