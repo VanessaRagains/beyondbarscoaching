@@ -175,7 +175,8 @@ a.src-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
   // Only Sober Rebel Club events are shown; anything else on the calendar is ignored.
   function isClubEvent(e: any) {
-    return !!e.summary && /check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|women.?s meeting|voices? of recovery|^(virtual|in[\s-]?person)\s*:/i.test(e.summary);
+    // A 🚫 or "canceled" in the title hides that date from the cards and countdown.
+    return !!e.summary && !/🚫|cancell?ed/i.test(e.summary) && /check[\s-]?in|journal|sober rebel|rebel flow|reflect|seasonal recovery|women.?s meeting|voices? of recovery|^(virtual|in[\s-]?person)\s*:/i.test(e.summary);
   }
 
   let targetDate: Date | null = null;
